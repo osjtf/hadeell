@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Hadeel Alhomydy – Web Page Designer</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#307de8",
+            "primary-soft": "#e3eeff",
+            "background-light": "#f6f7f8",
+            "background-dark": "#0b1017",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+            lg: "0.75rem",
+            xl: "1rem",
+            "2xl": "1.5rem",
+            full: "9999px",
+          },
+          boxShadow: {
+            soft: "0 18px 60px rgba(15, 23, 42, 0.25)",
+          },
+          keyframes: {
+            float: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-10px)" },
+            },
+            blob: {
+              "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
+              "50%": { transform: "translate(10px, -10px) scale(1.05)" },
+            },
+            fadeUp: {
+              "0%": { opacity: 0, transform: "translateY(24px)" },
+              "100%": { opacity: 1, transform: "translateY(0)" },
+            },
+          },
+          animation: {
+            float: "float 6s ease-in-out infinite",
+            blob: "blob 12s ease-in-out infinite",
+            fadeUp: "fadeUp 0.6s ease-out forwards",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Inter", sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body
+  class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-50 transition-colors duration-500"
+>
+  <!-- Background gradient blobs -->
+  <div
+    class="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-70"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute -top-40 -left-24 h-80 w-80 rounded-full bg-primary/30 blur-3xl animate-blob"
+    ></div>
+    <div
+      class="absolute top-40 -right-24 h-80 w-80 rounded-full bg-purple-500/20 blur-3xl animate-blob"
+      style="animation-delay: 3s"
+    ></div>
+    <div
+      class="absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-emerald-400/10 blur-3xl animate-blob"
+      style="animation-delay: 6s"
+    ></div>
+  </div>
+
+  <!-- Page container -->
+  <div class="relative flex min-h-screen w-full flex-col">
+    <!-- NAVBAR -->
+    <header
+      class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-2xl bg-primary-soft text-primary shadow-sm"
+          >
+            <span class="font-black text-lg">H</span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold tracking-tight">
+              Hadeel Alhomydy
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Web Page Designer
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden items-center gap-7 text-sm font-medium md:flex">
+          <a
+            href="#home"
+            class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+            >Home</a
+          >
+          <a
+            href="#projects"
+            class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+            >Projects</a
+          >
+          <a
+            href="#process"
+            class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+            >Process</a
+          >
+          <a
+            href="#about"
+            class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors"
+            >Contact</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- Dark mode toggle -->
+          <button
+            id="themeToggle"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 transition-colors"
+            aria-label="Toggle dark mode"
+          >
+            <span class="material-symbols-outlined text-[18px]" id="themeIcon">
+              dark_mode
+            </span>
+          </button>
+
+          <!-- CTA -->
+          <a
+            href="#contact"
+            class="hidden items-center justify-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white shadow-soft hover:opacity-90 md:flex"
+          >
+            Let’s work
+          </a>
+
+          <!-- Mobile menu button (just scroll links) -->
+          <button
+            id="mobileMenuBtn"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 md:hidden"
+          >
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div
+        id="mobileMenu"
+        class="mx-auto hidden max-w-6xl border-t border-slate-200 bg-white/90 px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900/95 md:hidden"
+      >
+        <div class="flex flex-col gap-2">
+          <a
+            href="#home"
+            class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >Home</a
+          >
+          <a
+            href="#projects"
+            class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >Projects</a
+          >
+          <a
+            href="#process"
+            class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >Process</a
+          >
+          <a
+            href="#about"
+            class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1">
+      <!-- HERO / HOME -->
+      <section
+        id="home"
+        class="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 py-12 sm:px-6 md:flex-row md:items-center md:py-20 lg:px-8"
+      >
+        <div
+          class="reveal flex flex-1 flex-col gap-6 md:gap-7"
+          style="animation-delay:0.1s"
+        >
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-500 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
+          >
+            <span class="material-symbols-outlined text-[16px] text-primary">
+              bolt
+            </span>
+            <span>UX / UI · Web Page Designer</span>
+          </div>
+
+          <h1
+            class="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+          >
+            I design clean, modern
+            <span class="text-primary">web experiences</span>
+            that feel effortless.
+          </h1>
+
+          <p
+            class="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300"
+          >
+            I’m Hadeel Alhomydy, a web page designer who turns ideas into
+            interfaces that are simple to use and pleasant to look at. From
+            mobile apps to e-commerce, I care about every pixel and every user
+            journey.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#projects"
+              class="group inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:translate-y-0.5 hover:shadow-lg"
+            >
+              View Selected Projects
+              <span
+                class="material-symbols-outlined ml-1 text-[18px] transition-transform group-hover:translate-x-0.5"
+              >
+                arrow_forward
+              </span>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-primary hover:text-primary dark:border-slate-600 dark:bg-slate-900/70 dark:text-slate-200"
+            >
+              Contact Me
+            </a>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-6 text-xs">
+            <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+              <span class="material-symbols-outlined text-[18px] text-primary">
+                check_circle
+              </span>
+              <span>Responsive layouts</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+              <span class="material-symbols-outlined text-[18px] text-primary">
+                check_circle
+              </span>
+              <span>Real UX process</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+              <span class="material-symbols-outlined text-[18px] text-primary">
+                check_circle
+              </span>
+              <span>Figma + Web implementation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero mockup -->
+        <div
+          class="reveal mt-10 flex flex-1 justify-center md:mt-0"
+          style="animation-delay:0.25s"
+        >
+          <div
+            class="relative h-full max-w-md animate-float rounded-2xl bg-gradient-to-br from-primary/10 via-white to-emerald-100/40 p-1 shadow-soft dark:from-primary/20 dark:via-slate-900 dark:to-slate-800/80"
+          >
+            <div
+              class="relative h-full rounded-2xl bg-slate-900/95 p-4 text-slate-50"
+            >
+              <!-- fake browser bar -->
+              <div class="mb-3 flex items-center justify-between">
+                <div class="flex gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <p class="text-[10px] text-slate-400">Hadeel · Portfolio</p>
+              </div>
+
+              <!-- mock content -->
+              <div class="space-y-4">
+                <div
+                  class="h-40 rounded-xl bg-cover bg-center"
+                  style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuDo5SUISVGrWgdXUSgCGE2yeXy8agbNPKXBiI1F7pFqGAmXH86xwVIhpqz36GIe2rtz6Q0geOrJESh4f1TZaZd0100KwCRMBXqO-9QWkYgeCUwmTzNDNv5vrrlxQeFyCRShei6wYSLzll_97XF6AauSY-7RF1PR9XQfWRk8EbgyK-pi3uHjMGI7e07-np12RPpmO09a2zUfhfZdr7Kh3BNXtTeooAAWNptKlvC8NR_Ph8ffh9S2IIEp9rstWxD17TK3ptM6EpxW2DA")'
+                ></div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-emerald-300"
+                      >Case Study</span
+                    >
+                    <span class="text-slate-400">Fruit Store App</span>
+                  </div>
+                  <p class="text-sm font-semibold">
+                    Designing a friendly grocery experience for busy users.
+                  </p>
+                  <p class="text-[11px] text-slate-400">
+                    Mobile flow from sign-in to checkout with clear categories,
+                    big product cards, and a simple payment step.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-[11px]">
+                  <div
+                    class="rounded-lg bg-slate-800/70 p-2 hover:bg-slate-700/80 transition"
+                  >
+                    <p class="font-semibold">HeadphoneHub</p>
+                    <p class="text-slate-400">E-commerce wireframes</p>
+                  </div>
+                  <div
+                    class="rounded-lg bg-slate-800/70 p-2 hover:bg-slate-700/80 transition"
+                  >
+                    <p class="font-semibold">WhatsApp UI</p>
+                    <p class="text-slate-400">Visual refresh</p>
+                  </div>
+                  <div
+                    class="rounded-lg bg-slate-800/70 p-2 hover:bg-slate-700/80 transition"
+                  >
+                    <p class="font-semibold">Kids Fashion</p>
+                    <p class="text-slate-400">Product cards</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- glow -->
+              <div
+                class="pointer-events-none absolute -bottom-8 left-1/2 h-14 w-40 -translate-x-1/2 rounded-full bg-primary/40 blur-2xl opacity-70"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section
+        id="projects"
+        class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+      >
+        <div
+          class="reveal mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+        >
+          <div>
+            <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+              Selected Projects
+            </h2>
+            <p class="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-300">
+              A small collection of work that shows how I design flows, layouts,
+              and interfaces—from idea to final UI.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white/80 px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-primary hover:text-primary dark:border-slate-600 dark:bg-slate-900/70 dark:text-slate-200"
+          >
+            Available for freelance
+            <span class="material-symbols-outlined text-[16px]">
+              north_east
+            </span>
+          </a>
+        </div>
+
+        <div class="space-y-16">
+          <!-- Project 1 -->
+          <article
+            class="reveal group grid gap-8 rounded-2xl bg-white/80 p-6 shadow-soft ring-1 ring-slate-200/60 backdrop-blur dark:bg-slate-900/80 dark:ring-slate-700/60 md:grid-cols-2"
+          >
+            <div class="flex flex-col gap-4">
+              <span
+                class="inline-flex w-fit items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary"
+                >Mobile App · UI Design</span
+              >
+              <h3 class="text-2xl font-bold tracking-tight">
+                Fruit Store App
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                A bright, friendly shopping app for fruits and vegetables. The
+                flow covers sign-in, category browsing, product details, cart,
+                and payment with a clean, simple layout.
+              </p>
+
+              <dl class="mt-2 grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <dt class="font-semibold text-slate-700 dark:text-slate-100">
+                    Role
+                  </dt>
+                  <dd class="text-slate-500 dark:text-slate-300">
+                    UI &amp; Interaction Design
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-slate-700 dark:text-slate-100">
+                    Tools
+                  </dt>
+                  <dd class="text-slate-500 dark:text-slate-300">
+                    Figma, Components
+                  </dd>
+                </div>
+              </dl>
+
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    check_circle
+                  </span>
+                  <span
+                    >Clear category list for Fruits, Vegetables, and Dates with
+                    big tap targets.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    check_circle
+                  </span>
+                  <span
+                    >Product cards with large images and a one-tap “Add to
+                    Cart”.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    check_circle
+                  </span>
+                  <span
+                    >Simple credit-card checkout screen focusing only on needed
+                    fields.</span
+                  >
+                </li>
+              </ul>
+
+              <div class="mt-4 flex flex-wrap gap-2 text-[11px]">
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >UX Flows</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >Mobile-first</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >Design System</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="relative flex items-center justify-center"
+            >
+              <div
+                class="relative grid w-full max-w-md grid-cols-3 gap-3 rounded-2xl bg-slate-900/95 p-3 text-[10px] text-slate-200 shadow-soft"
+              >
+                <div
+                  class="col-span-1 rounded-xl bg-cover bg-center"
+                  style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLA56NOqQSHbswGBNf4dM7pW2S2dxnZGYuwtbC9RAqjffwBUt_bZq_UkqbPIeISAeKb7wr5jd5yBYd4oap8EJt0GSksIixF52oQwPRCA1hn4mTYIxeuGVIgImp_qrnhf_XChNVEQPIShSojmEjmhMAewYWNnaKEbKShEIQY8GQAvICmKxhdIJKI4gr0o_KOAnBXNQoN9w8FSrE7SR4bG_bWZQP9cupDl0zGYUvaUCpTX8lb2Gv-Y68XTCl8QO5KphgDd6sNTv0Etg")'
+                ></div>
+                <div
+                  class="col-span-1 rounded-xl bg-slate-800/80 p-2 flex flex-col justify-between"
+                >
+                  <p class="text-[11px] font-semibold">Categories Screen</p>
+                  <p class="mt-1 text-[10px] text-slate-400">
+                    Dropdown lists for fruits, vegetables, and dates with search
+                    bar.
+                  </p>
+                </div>
+                <div
+                  class="col-span-1 rounded-xl bg-slate-800/80 p-2 flex flex-col justify-between"
+                >
+                  <p class="text-[11px] font-semibold">Payment Screen</p>
+                  <p class="mt-1 text-[10px] text-slate-400">
+                    Clean credit-card form and confirmation button.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="pointer-events-none absolute -bottom-6 left-1/2 h-10 w-32 -translate-x-1/2 rounded-full bg-primary/40 blur-2xl"
+              ></div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="reveal group grid gap-8 rounded-2xl bg-white/80 p-6 shadow-soft ring-1 ring-slate-200/60 backdrop-blur dark:bg-slate-900/80 dark:ring-slate-700/60 md:grid-cols-2"
+          >
+            <div class="flex flex-col gap-4">
+              <span
+                class="inline-flex w-fit items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary"
+                >E-commerce · Wireframes</span
+              >
+              <h3 class="text-2xl font-bold tracking-tight">
+                HeadphoneHub Wireframes
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                Low-fidelity wireframes for an online store selling headphones.
+                Focused on content hierarchy, checkout clarity, and minimizing
+                friction before moving to visual design.
+              </p>
+
+              <ul class="mt-2 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    dashboard
+                  </span>
+                  <span>Homepage with hero marketing message and key CTAs.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    shopping_cart
+                  </span>
+                  <span
+                    >Product list and details emphasizing price and main
+                    benefits.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    receipt_long
+                  </span>
+                  <span>Checkout and confirmation flow with clear totals.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex items-center justify-center">
+              <div
+                class="grid w-full max-w-md gap-3 rounded-2xl bg-slate-900/95 p-3 text-[10px] text-slate-200 shadow-soft"
+              >
+                <div
+                  class="aspect-video rounded-xl border border-dashed border-slate-700/80 bg-slate-800/60 flex items-center justify-center"
+                >
+                  <span class="text-slate-400">Home wireframe</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div
+                    class="aspect-video rounded-xl border border-dashed border-slate-700/80 bg-slate-800/60 flex items-center justify-center"
+                  >
+                    <span class="text-slate-400">Product</span>
+                  </div>
+                  <div
+                    class="aspect-video rounded-xl border border-dashed border-slate-700/80 bg-slate-800/60 flex items-center justify-center"
+                  >
+                    <span class="text-slate-400">Checkout</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="reveal group grid gap-8 rounded-2xl bg-white/80 p-6 shadow-soft ring-1 ring-slate-200/60 backdrop-blur dark:bg-slate-900/80 dark:ring-slate-700/60 md:grid-cols-2"
+          >
+            <div class="flex flex-col gap-4">
+              <span
+                class="inline-flex w-fit items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary"
+                >UI Practice · Redesign</span
+              >
+              <h3 class="text-2xl font-bold tracking-tight">
+                WhatsApp Chat List Redesign
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                A practice project to refresh the WhatsApp chat list with modern
+                spacing, clearer typography, and more prominent avatars while
+                staying close to the original mental model.
+              </p>
+
+              <ul class="mt-2 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    account_circle
+                  </span>
+                  <span>Larger, rounded avatars with better visual rhythm.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    chat
+                  </span>
+                  <span>Hierarchy between name, last message, and date.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined mt-[2px] text-[18px] text-primary"
+                  >
+                    view_day
+                  </span>
+                  <span>Simplified navigation bar with icons and search.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex items-center justify-center">
+              <div
+                class="relative w-full max-w-xs rounded-3xl border border-slate-700/70 bg-slate-900/95 p-3 text-[11px] text-slate-100 shadow-soft"
+              >
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="text-[10px] text-slate-400">WhatsApp</span>
+                  <span class="material-symbols-outlined text-[18px]"
+                    >search</span
+                  >
+                </div>
+
+                <div class="space-y-2">
+                  <!-- fake chat rows -->
+                  <div
+                    class="flex items-center gap-3 rounded-xl bg-slate-800/80 px-2 py-2"
+                  >
+                    <div
+                      class="h-8 w-8 rounded-full bg-cover bg-center"
+                      style='background-image:url("https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=120")'
+                    ></div>
+                    <div class="flex-1">
+                      <p class="text-[11px] font-semibold">Hana</p>
+                      <p class="text-[10px] text-slate-400 truncate">
+                        Hey! Are we ready for the meeting?
+                      </p>
+                    </div>
+                    <span class="text-[9px] text-slate-500">28/11</span>
+                  </div>
+
+                  <div class="flex items-center gap-3 px-2 py-1.5">
+                    <div
+                      class="h-8 w-8 rounded-full bg-cover bg-center"
+                      style='background-image:url("https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=120")'
+                    ></div>
+                    <div class="flex-1">
+                      <p class="text-[11px] font-semibold">Ali</p>
+                      <p class="text-[10px] text-slate-400 truncate">
+                        I sent you the design file.
+                      </p>
+                    </div>
+                    <span class="text-[9px] text-slate-500">28/11</span>
+                  </div>
+
+                  <div class="flex items-center gap-3 px-2 py-1.5">
+                    <div
+                      class="h-8 w-8 rounded-full bg-cover bg-center"
+                      style='background-image:url("https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=120")'
+                    ></div>
+                    <div class="flex-1">
+                      <p class="text-[11px] font-semibold">Mona</p>
+                      <p class="text-[10px] text-slate-400 truncate">
+                        Let’s meet tomorrow.
+                      </p>
+                    </div>
+                    <span class="text-[9px] text-slate-500">28/11</span>
+                  </div>
+                </div>
+
+                <div
+                  class="pointer-events-none absolute -bottom-4 left-1/2 h-8 w-24 -translate-x-1/2 rounded-full bg-primary/40 blur-xl"
+                ></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section
+        id="process"
+        class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+      >
+        <div class="reveal mb-10 max-w-2xl">
+          <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+            My UX Process
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            I like structure. Each project goes through a clear set of steps so
+            the client, the developer, and the user know what to expect.
+          </p>
+        </div>
+
+        <div
+          class="reveal grid gap-6 md:grid-cols-4"
+          style="animation-delay:0.1s"
+        >
+          <!-- step cards -->
+          <div
+            class="relative flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-md backdrop-blur hover:-translate-y-1 hover:border-primary hover:shadow-xl transition dark:border-slate-700 dark:bg-slate-900/80"
+          >
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
+              >01</span
+            >
+            <h3 class="text-sm font-semibold">Discover &amp; Research</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              I listen first: goals, users, and constraints. Then I look at
+              competitors and similar products to see what works and what
+              doesn’t.
+            </p>
+            <div class="mt-1 flex flex-wrap gap-1 text-[10px]">
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >User needs</span
+              >
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >Inspiration</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="relative flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-md backdrop-blur hover:-translate-y-1 hover:border-primary hover:shadow-xl transition dark:border-slate-700 dark:bg-slate-900/80"
+          >
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
+              >02</span
+            >
+            <h3 class="text-sm font-semibold">Define &amp; Structure</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              I turn insights into personas, pain points, and user flows. This
+              is where the information architecture becomes clear.
+            </p>
+            <div class="mt-1 flex flex-wrap gap-1 text-[10px]">
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >Personas</span
+              >
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >User flows</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="relative flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-md backdrop-blur hover:-translate-y-1 hover:border-primary hover:shadow-xl transition dark:border-slate-700 dark:bg-slate-900/80"
+          >
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
+              >03</span
+            >
+            <h3 class="text-sm font-semibold">Design &amp; Prototype</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              I explore ideas with low-fidelity wireframes first, then move to
+              high-fidelity UI and interactive prototypes in Figma.
+            </p>
+            <div class="mt-1 flex flex-wrap gap-1 text-[10px]">
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >Wireframes</span
+              >
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >Prototypes</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="relative flex h-full flex-col gap-3 rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-md backdrop-blur hover:-translate-y-1 hover:border-primary hover:shadow-xl transition dark:border-slate-700 dark:bg-slate-900/80"
+          >
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary"
+              >04</span
+            >
+            <h3 class="text-sm font-semibold">Build &amp; Handoff</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+              I prepare design specs, components, and responsive behavior so
+              developers can implement the design with fewer questions.
+            </p>
+            <div class="mt-1 flex flex-wrap gap-1 text-[10px]">
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >Design system</span
+              >
+              <span
+                class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >Handoff</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section
+        id="about"
+        class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+      >
+        <div class="reveal grid gap-10 md:grid-cols-[1.2fr,1fr]">
+          <div>
+            <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+              About Me
+            </h2>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+              I’m a web page designer who enjoys turning rough ideas into clear
+              screens. I like order, clean typography, and layouts that feel
+              light even when they show a lot of information.
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+              Working on projects like a fruit store app, an e-commerce
+              wireframe, and a WhatsApp redesign gave me practice in building
+              both structure and visual style. I focus on details such as
+              spacing, hierarchy, and how each interaction feels on mobile
+              first.
+            </p>
+
+            <div class="mt-6 rounded-2xl bg-white/80 p-5 shadow-md backdrop-blur dark:bg-slate-900/80">
+              <h3 class="text-sm font-semibold">Skills &amp; Tools</h3>
+              <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >UX Research</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >Wireframing</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >UI Design</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >Figma</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >Prototyping</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >HTML &amp; CSS</span
+                >
+                <span
+                  class="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary"
+                  >Responsive design</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center md:justify-end">
+            <div
+              class="reveal relative h-64 w-64 overflow-hidden rounded-3xl bg-cover bg-center shadow-soft md:h-80 md:w-64"
+              style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLA56NOqQSHbswGBNf4dM7pW2S2dxnZGYuwtbC9RAqjffwBUt_bZq_UkqbPIeISAeKb7wr5jd5yBYd4oap8EJt0GSksIixF52oQwPRCA1hn4mTYIxeuGVIgImp_qrnhf_XChNVEQPIShSojmEjmhMAewYWNnaKEbKShEIQY8GQAvICmKxhdIJKI4gr0o_KOAnBXNQoN9w8FSrE7SR4bG_bWZQP9cupDl0zGYUvaUCpTX8lb2Gv-Y68XTCl8QO5KphgDd6sNTv0Etg")'
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"
+              ></div>
+              <div class="absolute bottom-3 left-3 text-xs text-slate-100">
+                <p class="font-semibold">Hadeel Alhomydy</p>
+                <p class="text-[11px] text-slate-300">
+                  Web Page Designer · Saudi Arabia
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section
+        id="contact"
+        class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24"
+      >
+        <div
+          class="reveal grid gap-10 rounded-3xl bg-gradient-to-br from-primary/10 via-white to-emerald-50 p-6 shadow-soft backdrop-blur dark:from-primary/20 dark:via-slate-900 dark:to-slate-900"
+        >
+          <div class="space-y-3">
+            <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+              Let’s work together
+            </h2>
+            <p class="max-w-md text-sm text-slate-700 dark:text-slate-200">
+              Have a project, assignment, or UI you want to improve? Send a
+              message with a short description and I’ll reply as soon as
+              possible.
+            </p>
+
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">
+                  mail
+                </span>
+                <span class="font-medium">hadeel@example.com</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300 text-xs">
+                <span class="material-symbols-outlined text-primary">
+                  info
+                </span>
+                <span>Use this email for collaborations, internships, or UX projects.</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <a
+                href="#"
+                class="inline-flex items-center gap-1 rounded-full bg-white/80 px-4 py-2 font-medium text-slate-800 shadow-sm hover:bg-white"
+              >
+                <span class="material-symbols-outlined text-[16px]">
+                  share
+                </span>
+                View Figma Work
+              </a>
+              <a
+                href="#"
+                class="inline-flex items-center gap-1 rounded-full bg-slate-900 text-slate-50 px-4 py-2 font-medium shadow-sm hover:bg-black"
+              >
+                <span class="material-symbols-outlined text-[16px]">
+                  picture_in_picture
+                </span>
+                Behance / Portfolio
+              </a>
+            </div>
+          </div>
+
+          <!-- simple contact form (front-end only) -->
+          <form
+            class="grid gap-3 rounded-2xl bg-white/90 p-4 text-sm shadow-md dark:bg-slate-950/80"
+            onsubmit="event.preventDefault(); alert('This is a static portfolio – connect via email instead 😊');"
+          >
+            <div class="grid gap-2">
+              <label for="name" class="text-xs font-semibold text-slate-600 dark:text-slate-200"
+                >Name</label
+              >
+              <input
+                id="name"
+                type="text"
+                class="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50"
+                placeholder="Your name"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label
+                for="email"
+                class="text-xs font-semibold text-slate-600 dark:text-slate-200"
+                >Email</label
+              >
+              <input
+                id="email"
+                type="email"
+                class="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label
+                for="message"
+                class="text-xs font-semibold text-slate-600 dark:text-slate-200"
+                >Project details</label
+              >
+              <textarea
+                id="message"
+                rows="3"
+                class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50"
+                placeholder="Tell me briefly about your project, deadline, and goal."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white shadow-soft hover:opacity-90"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="border-t border-slate-200/80 bg-white/70 py-6 text-xs text-slate-500 backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/80"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8"
+      >
+        <p>© 2024 Hadeel Alhomydy. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#home" class="hover:text-primary">Back to top</a>
+          <div class="flex gap-3">
+            <a href="#" class="hover:text-primary">
+              <span class="material-symbols-outlined text-[18px]">
+                language
+              </span>
+            </a>
+            <a href="#" class="hover:text-primary">
+              <span class="material-symbols-outlined text-[18px]">
+                work
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS: dark mode + scroll reveal + mobile menu -->
+  <script>
+    // Dark mode
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        html.classList.add("dark");
+        themeIcon.textContent = "light_mode";
+      } else {
+        html.classList.remove("dark");
+        themeIcon.textContent = "dark_mode";
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    // On load
+    const storedTheme = localStorage.getItem("theme");
+    if (
+      storedTheme === "dark" ||
+      (!storedTheme &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = html.classList.contains("dark");
+      setTheme(isDark ? "light" : "dark");
+    });
+
+    // Mobile menu
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+    }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
